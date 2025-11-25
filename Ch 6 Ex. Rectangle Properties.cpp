@@ -4,59 +4,67 @@
 #include <iostream>
 using namespace std;
 
-double calcPerimeter(double length, double width);
-double calcArea(double length, double width);
+void getLength_Width(double &length, double &width);
+void calcPerimeter(double length, double width, double &perimeter);
+void calcArea(double length, double width, double &area);
+void displayProperties(double perimeter, double area);
 
 int main()
 {
 	double length, width, choice, perimeter, area;
 
-	cout << "Whats the length: ";
-	cin >> length;
-	cout << "Whats the width: ";
-	cin >> width;
-
-	perimeter = calcPerimeter(length, width);
-	cout << "The perimeter is " << perimeter << "\n";
-	area = calcArea(length, width);
-	cout << "The area is equal to " << area << "\n";
-
-	/*do
+	do
 	{
-		cout << "Please enter the length of the rectangle: ";
-		cin >> length;
-		if (length < 0)
-		{
-			cout << "Please enter a positive number for the length of the rectangle.\n";
-		}
-		else
-		{
-			cout << "Please enter the width of the rectangle: ";
-			cin >> width;
-			if (width < 0)
-			{
-				cout << "Please enter a positive number for the width of the rectangle.\n";
-			}
-			else
-			{
-				double perimeter = 2 * (length + width), area = length * width;
-				cout << "The area of the rectangle is equal to " << area << "\n";
-				cout << "The perimeter of the rectangle equal to " << perimeter << "\n";
-			}
-		}
+	getLength_Width(length, width);
+
+	calcPerimeter(length, width, perimeter);
+
+	calcArea(length, width, area);
+
+	displayProperties(perimeter, area);
+
 		cout << "Type 1 to repeat this program, type 2 to stop the program.\n";
 		cin >> choice;
-	} while (1 == choice);*/
+	} while (1 == choice);
 
 	return 0;
 }
 
-double calcPerimeter(double length, double width)
+void getLength_Width(double& length, double& width)
 {
-	return 2 * (length + width);
+	do
+	{
+		cout << "Please enter the length of the rectangle: ";
+		cin >> length;
+		if (length <= 0)
+		{
+			cout << "Please enter a positive number for the length of the rectangle.\n";
+		}
+	} while (length <= 0);
+	
+	do
+	{
+		cout << "Please enter the width of the rectangle: ";
+		cin >> width;
+		if (width <= 0)
+		{
+			cout << "Please enter a positive number for the width of the rectangle.\n";
+		}
+	} while (width <= 0);
 }
 
-double calcArea(double length, double width)
+void calcPerimeter(double length, double width, double &perimeter)
 {
-	return length * width;
+	perimeter = 2 * (length + width);
+}
+
+void calcArea(double length, double width, double &area)
+{
+	area = length * width;
+}
+
+void displayProperties(double perimeter, double area)
+{
+	cout << "The area of the rectangle is equal to " << area << "\n";
+	cout << "The perimeter of the rectangle equal to " << perimeter << "\n";
 }
