@@ -12,7 +12,7 @@ void displayProperties(double perimeter, double area);
 
 int main()
 {
-	//Intialize starting variables
+	//Initialize starting variables
 	double length, width, choice, perimeter, area;
 
 	//Create do while loop to allow user to repeat the program if desired
